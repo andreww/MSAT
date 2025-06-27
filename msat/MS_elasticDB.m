@@ -174,7 +174,7 @@ function [ varargout ] = MS_elasticDB( uid )
            info = 'Adiabatic single crystal antigorite, (Bezacier et al., EPSL 2010, 289:198-208; doi:10.1016/j.epsl.2009.11.009)';
            % Note that X1||a, X2||b and X3||c* - not IRE convection.
            % and that these are adiabatic, not isothermal, constants, but
-           % that's what "should" be used for wave velocites (c.f. Karato
+           % that's what "should" be used for wave velocities (c.f. Karato
            % deformation of Earth materials, sec. 4.3). Velocities quoted
            % in the reference (Table 3) use the corrected isotropic 
            % adiabatic moduli... 
@@ -207,7 +207,7 @@ function [ varargout ] = MS_elasticDB( uid )
            rh = 5191;
            
        case 'ice'
-           info = 'Adiabatic single crystal artifical water ice at -16C: from Gammon et al. (1983) Journal of Glaciology 29:433-460.';
+           info = 'Adiabatic single crystal artificial water ice at -16C: from Gammon et al. (1983) Journal of Glaciology 29:433-460.';
            C = [13.961  7.153  5.765  0    0    0 ; ...
                  7.153 13.961  5.765  0    0    0 ; ...
                  5.765  5.765 15.013  0    0    0 ; ...
@@ -217,7 +217,7 @@ function [ varargout ] = MS_elasticDB( uid )
            rh = 919.10; % See page 442 of paper.
            
        case {'quartz', 'qz'}
-           info = 'Premium cultured single crystal alpha-quartz at 22 C using resonance-ultrasound spectroscopy. From Heyliger et al. (2003) Journal of the Accoustic Society of America 114:644-650';
+           info = 'Premium cultured single crystal alpha-quartz at 22 C using resonance-ultrasound spectroscopy. From Heyliger et al. (2003) Journal of the Acoustic Society of America 114:644-650';
            C = [87.17  6.61  12.02 -18.23  0      0 ; ...
                  6.61 87.17  12.02  18.23  0      0 ; ...
                 12.02 12.02 105.80   0.0   0      0 ; ...

@@ -1,18 +1,18 @@
 % MS_effective_medium - generate elastic constants from various effective
-%                       medium theories. 
+%                       medium theories.
 %
 % // Part of MSAT - The Matlab Seismic Anisotropy Toolkit //
-%  
-%  Generate elastic constants for the effective medium parameters based on 
-%  various theories, identified by the string 'theory'. Subsequent required 
-%  arguments depend on the theory invoked. 
+%
+%  Generate elastic constants for the effective medium parameters based on
+%  various theories, identified by the string 'theory'. Subsequent required
+%  arguments depend on the theory invoked.
 %
 %  Currently available theories:
 %
 %Tandon and Weng, 84 ('tandon' or 't&w') Spheroids
 %~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-%     (Isotropic host matrix with unidirectionally aligned isotropic spheroid 
-%      inclusions) 
+%     (Isotropic host matrix with unidirectionally aligned isotropic spheroid
+%      inclusions)
 %
 %
 %     [Ceff,rh]=MS_effective_medium('t&w',vpm,vsm,rhm,vpi,vsi,rhi,del,f) or
@@ -22,7 +22,7 @@
 %                            del < 1 = smarties
 %                            del = 1 = spheres
 %                            del > 1 = cigars
-%                    f : volume fractions of inclusions       
+%                    f : volume fractions of inclusions
 %        vpi, vsi, rhi : isotropic parameters of the inclusions
 %
 %     [Ceff,rh]=MS_effective_medium('t&w',Cm,rhm,Ci,rhi,del,f) or
@@ -32,7 +32,7 @@
 %                            del < 1 = smarties
 %                            del = 1 = spheres
 %                            del > 1 = cigars
-%                    f : volume fractions of inclusions       
+%                    f : volume fractions of inclusions
 %         Ci, rhi : isotropic parameters of the inclusions
 %
 %       Output parameters:
@@ -47,14 +47,14 @@
 %        Input parameters:
 %           vpm,vsm,rhm : isotropic parameters of the matrix (km/s, kg/m3)
 %                    ar : aspect ratio of cracks
-%                    cd : crack density       
+%                    cd : crack density
 %        vpc, vsc, rhc : isotropic parameters of the fill material
 %
 %     [Ceff,rh]=MS_effective_medium('hudson',Cm,rhm,Ci,rhi,ar,cd) or
 %        Input parameters:
 %             Cm,rh : elasticity and density of the matrix (GPa, kg/m3)
 %                    ar : aspect ratio of cracks
-%                    cd : crack density     
+%                    cd : crack density
 %         Cc, rhc : isotropic parameters of the fill material
 %
 %       Output parameters:
@@ -86,56 +86,56 @@
 %References
 %~~~~~~~~~~
 %
-%  Tandon, GP and Weng, GJ. The Effect of Aspect Ratio of Inclusions on the 
-%       Elastic Properties of Unidirectionally Aligned Composites. Polymer 
+%  Tandon, GP and Weng, GJ. The Effect of Aspect Ratio of Inclusions on the
+%       Elastic Properties of Unidirectionally Aligned Composites. Polymer
 %       Composites, 5, pp 327-333, 1984.
 %
-%  Hudson, J. A., Overall properties of a cracked solid, Math. Proc. Camb. 
+%  Hudson, J. A., Overall properties of a cracked solid, Math. Proc. Camb.
 %       Phil. Soc., 88, pp 371-384. 1980
 %
-%  Hudson, J. A., Wave speeds and attenuation of elastic waves in material 
+%  Hudson, J. A., Wave speeds and attenuation of elastic waves in material
 %       containing cracks, Geophys. J. R. Astr. Soc., 64, pp 133-150. 1981
-%   
-%  Crampin, S. Effective anisotropic elastic constants for wave propagation 
+%
+%  Crampin, S. Effective anisotropic elastic constants for wave propagation
 %       through cracked solids. Geophys. J. R. Astr. Soc., 76, pp 135-145, 1984
 %
-%  Backus, G. E., Long-Wave Elastic Anisotropy Produced by Horizontal Layering.  
+%  Backus, G. E., Long-Wave Elastic Anisotropy Produced by Horizontal Layering.
 %       J. Geophys. Res., pp 4427-4440
 %
 % See also: MS_elasticDB
 
 % Copyright (c) 2011-2012, James Wookey and Andrew Walker
 % All rights reserved.
-% 
-% Redistribution and use in source and binary forms, 
-% with or without modification, are permitted provided 
+%
+% Redistribution and use in source and binary forms,
+% with or without modification, are permitted provided
 % that the following conditions are met:
-% 
-%    * Redistributions of source code must retain the 
-%      above copyright notice, this list of conditions 
+%
+%    * Redistributions of source code must retain the
+%      above copyright notice, this list of conditions
 %      and the following disclaimer.
-%    * Redistributions in binary form must reproduce 
-%      the above copyright notice, this list of conditions 
-%      and the following disclaimer in the documentation 
+%    * Redistributions in binary form must reproduce
+%      the above copyright notice, this list of conditions
+%      and the following disclaimer in the documentation
 %      and/or other materials provided with the distribution.
-%    * Neither the name of the University of Bristol nor the names 
-%      of its contributors may be used to endorse or promote 
-%      products derived from this software without specific 
+%    * Neither the name of the University of Bristol nor the names
+%      of its contributors may be used to endorse or promote
+%      products derived from this software without specific
 %      prior written permission.
-% 
-% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS 
-% AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED 
-% WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-% WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A 
-% PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
-% THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY 
-% DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR 
-% CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, 
-% PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF 
-% USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER 
-% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN 
-% CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
-% OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS 
+%
+% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS
+% AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+% WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+% WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+% PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+% THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+% DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+% CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+% PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+% USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+% CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+% OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 % SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 function [Ceff,rh]=MS_effective_medium(theory, varargin) ;
@@ -153,25 +153,25 @@ switch lower(theory)
          'Tandon and Weng (1984) requires 6 or 8 input parameters.') ;
       end
       if length(varargin)==6 % elasticity matrix form
-         Cm = varargin{1} ; rhm = varargin{2} ; 
+         Cm = varargin{1} ; rhm = varargin{2} ;
          Ci = varargin{3} ; rhi = varargin{4} ;
          del = varargin{5} ; f = varargin{6} ;
 %     ** check the matrices
          MS_checkC(Cm) ;
-         if MS_anisotropy( Cm) > 10*sqrt(eps) % not isotropic           
+         if MS_anisotropy( Cm) > 10*sqrt(eps) % not isotropic
             error('MS:EFFECTIVE_MEDIUM:TWBadC', ...
                'Tandon and Weng (1984) requires isotropic inputs matrices.') ;
          end
          MS_checkC(Ci) ;
-         if MS_anisotropy( Ci ) > 10*sqrt(eps) % not isotropic           
+         if MS_anisotropy( Ci ) > 10*sqrt(eps) % not isotropic
             error('MS:EFFECTIVE_MEDIUM:TWBadC', ...
                'Tandon and Weng (1984) requires isotropic input matrices.') ;
          end
-%     ** unload the 
+%     ** unload the
          vpm = sqrt(Cm(3,3)*1e3./rhm) ;  vsm = sqrt(Cm(6,6)*1e3./rhm) ;
          vpi = sqrt(Ci(3,3)*1e3./rhi) ;  vsi = sqrt(Ci(6,6)*1e3./rhi) ;
       else % velocity form
-         vpm = varargin{1} ; vsm = varargin{2} ; rhm = varargin{3} ; 
+         vpm = varargin{1} ; vsm = varargin{2} ; rhm = varargin{3} ;
          vpi = varargin{4} ; vsi = varargin{5} ; rhi = varargin{6} ;
          del = varargin{7} ; f = varargin{8} ;
       end
@@ -183,17 +183,17 @@ switch lower(theory)
          'Hudson (1981,1982) cracks require 6 or 8 input parameters.') ;
       end
       if length(varargin)==6 % elasticity matrix form
-         Cm = varargin{1} ; rhm = varargin{2} ; 
+         Cm = varargin{1} ; rhm = varargin{2} ;
          Cc = varargin{3} ; rhc = varargin{4} ;
          aspr = varargin{5} ; cden = varargin{6} ;
 %     ** check the matrices
          MS_checkC(Cm) ;
-         if MS_anisotropy( Cm) > 10*sqrt(eps) % not isotropic           
+         if MS_anisotropy( Cm) > 10*sqrt(eps) % not isotropic
             error('MS:EFFECTIVE_MEDIUM:HuBadC', ...
                'Hudson (1981,1982) cracks require isotropic inputs matrices.') ;
          end
          MS_checkC(Cc) ;
-         if MS_anisotropy( Cc ) > 10*sqrt(eps) % not isotropic           
+         if MS_anisotropy( Cc ) > 10*sqrt(eps) % not isotropic
             error('MS:EFFECTIVE_MEDIUM:HuBadC', ...
                'Hudson (1981,1982) cracks require isotropic input matrices.') ;
          end
@@ -201,9 +201,9 @@ switch lower(theory)
          vpm = sqrt(Cm(3,3)*1e3./rhm) ;  vsm = sqrt(Cm(6,6)*1e3./rhm) ;
          vpc = sqrt(Cc(3,3)*1e3./rhc) ;  vsc = sqrt(Cc(6,6)*1e3./rhc) ;
       else % velocity form
-         vpm = varargin{1} ; vsm = varargin{2} ; rhm = varargin{3} ; 
+         vpm = varargin{1} ; vsm = varargin{2} ; rhm = varargin{3} ;
          vpc = varargin{4} ; vsc = varargin{5} ; rhc = varargin{6} ;
-         aspr = varargin{7} ; cden = varargin{8} ; 
+         aspr = varargin{7} ; cden = varargin{8} ;
       end
       [Ceff,rh]=MS_hudson_cracks(vpm,vsm,rhm,vpc,vsc,rhc,aspr,cden) ;
 %-------------------------------------------------------------------------------
@@ -213,24 +213,24 @@ switch lower(theory)
          'Backus (1962) layering requires 3 or 4 input parameters.') ;
       end
       if length(varargin)==3 % elasticity matrix form
-         h = varargin{1} ; C = varargin{2} ; rh = varargin{3} ; 
-         
+         h = varargin{1} ; C = varargin{2} ; rh = varargin{3} ;
+
 %     ** check the matrices
-         [dum dum nC] = size(C) ; 
-         
+         [dum dum nC] = size(C) ;
+
          if length(rh)~=nC
             error('MS:EFFECTIVE_MEDIUM:BaVectorLengths', ...
                   'Backus (1962) layering requires equal length vectors.') ;
-         end         
-         
+         end
+
          for iC = 1:nC
             Ctmp = C(:,:,iC) ;
             MS_checkC(Ctmp) ;
-            if MS_anisotropy(Ctmp) > 10*sqrt(eps) % not isotropic           
+            if MS_anisotropy(Ctmp) > 10*sqrt(eps) % not isotropic
                error('MS:EFFECTIVE_MEDIUM:BaBadC', ...
                   'Backus (1962) layering requires isotropic input matrices.') ;
             end
-         end   
+         end
 
 %     ** unload the velocities
 
@@ -239,19 +239,19 @@ switch lower(theory)
          vp = sqrt(squeeze(C(3,3,:)).*1e3./rh)  ;
          vs = sqrt(squeeze(C(6,6,:)).*1e3./rh)  ;
       else % velocity form
-         h = varargin{1} ; vp = varargin{2} ; 
-         vs = varargin{3} ; rh = varargin{4} ; 
+         h = varargin{1} ; vp = varargin{2} ;
+         vs = varargin{3} ; rh = varargin{4} ;
       end
 %  ** TODO: check vector lengths
 
-%  ** reshape so all vectors are the same orientation      
+%  ** reshape so all vectors are the same orientation
       nl = length(h) ;
       h =  reshape(h,1,nl) ;
       vp = reshape(vp,1,nl) ;
       vs = reshape(vs,1,nl) ;
       rh = reshape(rh,1,nl) ;
 
-      
+
       [Ceff,rh]=MS_backus_average(h,vp,vs,rh) ;
 %-------------------------------------------------------------------------------
    otherwise
@@ -266,10 +266,10 @@ end
      function [Ceff,rheff] = MS_backus_average(h,vp,vs,rh)
 %-----------------------------------------------------------------------
 %     Subroutine to perform Backus Averaging of a stack of horizontal
-%     isotropic layers to form a homogenous VTI media.
+%     isotropic layers to form a homogeneous VTI media.
 %
 %     Inputs:
-%     
+%
 %     h(1..n)        : Individual thicknesses (not depths!) of the n layers
 %     vp(1..n)       : Isotropic P-wave velocities of the n layers (km/s)
 %     vs(1..n)       : Isotropic S-wave velocities of the n layers (km/s)
@@ -277,12 +277,12 @@ end
 %
 %     Outputs:
 %
-%     Ceff(6,6)      : Effective elasticity of the package. 
+%     Ceff(6,6)      : Effective elasticity of the package.
 %     rheff          : Density of the package.
 %-----------------------------------------------------------------------
    vp = vp.*1e3 ;
    vs = vs.*1e3 ;
-   
+
 %
 %     Sum over all the layers, weighted by the layer thickness, to generate the
 %     Backus parameters.
@@ -299,9 +299,9 @@ end
    l1 = sum(h.*(1./(rh.*vs.^2)))./sum(h) ;
    m1 = sum(h.*(rh.*vs.^2))./sum(h) ;
    rhave = sum(h.*rh)./sum(h) ;
-%  
+%
 %  Form Backus coefficients
-%   
+%
    a = a1 + 1./a2 .* a3.^2 ;
    b = b1 + 1./b2 .* b3.^2 ;
    c = 1./c1 ;
@@ -309,8 +309,8 @@ end
    l = 1./l1 ;
    m = m1 ;
 %
-%  Form the effective matrix.   
-%   
+%  Form the effective matrix.
+%
    Ceff = [a b f 0 0 0 ; ...
            b a f 0 0 0 ; ...
            f f c 0 0 0 ; ...
@@ -321,19 +321,19 @@ end
 
 %  convert to GPa
    Ceff = Ceff ./ 1e9 ;
-   
+
 end
 
 
 function [CC,rh]=MS_tandon_and_weng(vp,vs,rho,vpi,vsi,rhoi,del,c)
-% based on original FORTRAN code by Mike Kendall. 
+% based on original FORTRAN code by Mike Kendall.
 
 %  weighted average density
    rh = (1.0-c)*rho + c*rhoi ;
 
-   vp = vp * 1e3 ; % convert to m/s 
+   vp = vp * 1e3 ; % convert to m/s
    vs = vs * 1e3 ; % convert to m/s
-   vpi = vpi * 1e3 ; % convert to m/s 
+   vpi = vpi * 1e3 ; % convert to m/s
    vsi = vsi * 1e3 ; % convert to m/s
 
    amu = vs*vs*rho ;
@@ -386,11 +386,11 @@ function [CC,rh]=MS_tandon_and_weng(vp,vs,rho,vpi,vsi,rhoi,del,c)
        s55 = s66                                                         ;
 %
 % Tandon and Weng's B terms (after equation 17).
-       B1 = c*D1 + D2 + (1.0-c)*(D1*s11 + 2.0*s21)   ; 
-       B2 = c + D3 + (1.0-c)*(D1*s12 + s22 + s23)    ; 
-       B3 = c + D3 + (1.0-c)*(s11 + (1.0+D1)*s21)    ; 
-       B4 = c*D1 + D2 + (1.0-c)*(s12 + D1*s22 + s23) ; 
-       B5 = c + D3 + (1.0-c)*(s12 + s22 + D1*s23)    ; 
+       B1 = c*D1 + D2 + (1.0-c)*(D1*s11 + 2.0*s21)   ;
+       B2 = c + D3 + (1.0-c)*(D1*s12 + s22 + s23)    ;
+       B3 = c + D3 + (1.0-c)*(s11 + (1.0+D1)*s21)    ;
+       B4 = c*D1 + D2 + (1.0-c)*(s12 + D1*s22 + s23) ;
+       B5 = c + D3 + (1.0-c)*(s12 + s22 + D1*s23)    ;
 %
 % Tandon and Weng's A terms (after equation 20).
        A1 = D1*(B4 + B5) - 2.0*B2      ;
@@ -400,7 +400,7 @@ function [CC,rh]=MS_tandon_and_weng(vp,vs,rho,vpi,vsi,rhoi,del,c)
        A5 = (1.0 - D1)/(B4 - B5)       ;
        A = 2.0*B2*B3 - B1*(B4+B5)      ;
 %
-% Tandon and Weng (1984) equations (25) (28) (31) (32) 
+% Tandon and Weng (1984) equations (25) (28) (31) (32)
       E11 = E0 /(1.0+c*(A1+2.0*anu*A2)/A) ;
       E22 = E0 ...
       /(1.0+c*(-2.0*anu*A3 + (1.0-anu)*A4 + (1.0+anu)*A5*A)/(2.0*A)) ;
@@ -421,17 +421,17 @@ function [CC,rh]=MS_tandon_and_weng(vp,vs,rho,vpi,vsi,rhoi,del,c)
 
 %
 % Cij - Sayers' (1992) equations (24)-(29).
-% Conversion 
+% Conversion
 %
-      CC(2,2) = amu23 + aK23            ;    
-      CC(3,3) = CC(2,2)                 ;    
-      CC(1,1) = E11 + 4.0*anu12tst*aK23 ;    
-      CC(2,3) = -amu23 + aK23           ;    
-      CC(1,2) = 2.0*anu31*aK23          ;    
-      CC(1,3) = CC(1,2)                 ;    
-      CC(5,5) = amu12                   ;    
-      CC(6,6) = CC(5,5)                 ;    
-      CC(4,4) = (CC(2,2)-CC(2,3))/2.0   ;    
+      CC(2,2) = amu23 + aK23            ;
+      CC(3,3) = CC(2,2)                 ;
+      CC(1,1) = E11 + 4.0*anu12tst*aK23 ;
+      CC(2,3) = -amu23 + aK23           ;
+      CC(1,2) = 2.0*anu31*aK23          ;
+      CC(1,3) = CC(1,2)                 ;
+      CC(5,5) = amu12                   ;
+      CC(6,6) = CC(5,5)                 ;
+      CC(4,4) = (CC(2,2)-CC(2,3))/2.0   ;
 
 % Fill out matrix by symmetry
 % make symmetrical
@@ -442,24 +442,24 @@ for i=1:6
 end
 
 % convert to GPa
-CC = CC./1e9 ; 
+CC = CC./1e9 ;
 
 end
 
 function [cc,rhoeff]=MS_hudson_cracks(vp,vs,rho,vpc,vsc,rhoc,aspr,cden)
-% based on original FORTRAN code by Mike Kendall. 
+% based on original FORTRAN code by Mike Kendall.
 
 %  convert to m/s
-   vp = vp * 1e3 ; 
-   vs = vs * 1e3 ; 
+   vp = vp * 1e3 ;
+   vs = vs * 1e3 ;
    vpc = vpc * 1e3 ;
    vsc = vsc * 1e3 ;
 
 
-%  calculate volume fraction       
+%  calculate volume fraction
    fv = cden*aspr*pi ;
    rhoeff = (1.0-fv)*rho + fv*rhoc ;
- 
+
 %  amu=shear modulus (mu), alam=lambda, bm=bulk modulus (kappa)
 %  trailing "c" denotes crack property.
    amu = vs*vs*rho ;
@@ -467,7 +467,7 @@ function [cc,rhoeff]=MS_hudson_cracks(vp,vs,rho,vpc,vsc,rhoc,aspr,cden)
    alam = vp*vp*rho - 2.0*amu ;
    alamc = vpc*vpc*rhoc - 2.0*amuc ;
    bmc = alamc + amuc*2.0/3.0 ;
- 
+
 %  Equation (4) of Crampin (1984, GJRAS)
    term1 = alam + 2.0*amu ;
    term2 = 3.0*alam + 4.0*amu ;
@@ -478,7 +478,7 @@ function [cc,rhoeff]=MS_hudson_cracks(vp,vs,rho,vpc,vsc,rhoc,aspr,cden)
 %
    U11 = (4.0/3.0)*(term1/term3)/(1.0+AK) ;
    U33 = (16.0/3.0)*(term1/term2)/(1.0+AM) ;
- 
+
 %  Equation (2) of Crampin (1984, GJRAS)
    term5= -cden/amu ;
    c111 = term1*term1*U11*term5 ;
@@ -490,7 +490,7 @@ function [cc,rhoeff]=MS_hudson_cracks(vp,vs,rho,vpc,vsc,rhoc,aspr,cden)
    c112 = alam*term1*U11*term5 ;
    c113 = alam*term1*U11*term5 ;
    c123 = alam*alam*U11*term5 ;
- 
+
 %  Equation (3) of Crampin (1984, GJRAS)
    term6= cden*cden/15.0 ;
    qterm= 15.0*alam*alam/amu/amu + 28.0*alam/amu + 28.0 ;
@@ -526,12 +526,12 @@ function [cc,rhoeff]=MS_hudson_cracks(vp,vs,rho,vpc,vsc,rhoc,aspr,cden)
    cc(1,2)=(c12+c112+c212) ;
    cc(1,3)=(c13+c113+c213) ;
    cc(2,3)=(c23+c123+c223) ;
- 
+
    cc(2,1)=cc(1,2) ;
    cc(3,1)=cc(1,3) ;
    cc(3,2)=cc(2,3) ;
- 
-%  convert to GPa       
+
+%  convert to GPa
    cc = cc./1e9 ;
 
 end
