@@ -123,7 +123,7 @@ function [ CC ] = MS_rotEuler( C, phi1, theta, phi2, varargin )
         'The number of phi1 angles must be the same as the number of theta angles')
     assert(numEs == size(phi2, 1), 'MS:ListsMustMatch',...
         'The number of phi1 angles must be the same as the number of phi2 angles')
-    
+
     % Convert all angles to radians
     phi1r = phi1*(pi/180.0);
     thetar = theta*(pi/180.0);
@@ -148,7 +148,7 @@ function [ CC ] = MS_rotEuler( C, phi1, theta, phi2, varargin )
                 phi2r, transpose);
         end
     elseif ((numEs > 1) && (numdimCs == 3))
-        % List of rotatiosn and matrices case
+        % List of rotation and matrices case
         assert((numEs == size(C, 3)), 'MS:ListsMustMatch', ...
             'The length of the lists of rotations and matrices must match');
         CC = zeros(6,6,size(C, 3));
@@ -179,7 +179,7 @@ function [ CC ] = rot_Euler_scalar(C, phi1, theta, phi2, transpose)
     % Form rotation matrix for Bunge convention of 
     % Euler angles, see eq 24 (pg81) of "Preferred
     % orientation in deformed meals and rocks... H-K Wenk (ed)"
-    % Note that this is for the passive roation.
+    % Note that this is for the passive rotation.
     g = [cp1*cp2 - sp1*sp2*cth, sp1*cp2 + cp1*sp2*cth, sp2*sth ; ...
         -1*cp1*sp2 - sp1*cp2*cth, -1*sp1*sp2 + cp1*cp2*cth, cp2*sth; ...
         sp1*sth, -1*cp1*sth, cth];

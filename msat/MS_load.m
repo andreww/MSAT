@@ -1,28 +1,28 @@
 % MS_LOAD - Load a set of elastic constants from a file.
 %
 % // Part of MSAT - The Matlab Seismic Anisotropy Toolkit //
-% 
+%
 % [ ... ] = MS_load( fname, ... )
 %
-% Usage: 
-%     [C] = MS_load(fname)                    
-%         Load the elastic constants in file 'fname'. See file format below. 
+% Usage:
+%     [C] = MS_load(fname)
+%         Load the elastic constants in file 'fname'. See file format below.
 %
-%     [C,r] = MS_load(fname,...)                    
-%         Load the elastic constants and density in file 'fname'. See file 
+%     [C,r] = MS_load(fname,...)
+%         Load the elastic constants and density in file 'fname'. See file
 %         format below.
 %
-%     [C,...] = MS_load(fname,...,'format',fmt)                    
-%         Specify format for file. See below for descriptions. Available options 
+%     [C,...] = MS_load(fname,...,'format',fmt)
+%         Specify format for file. See below for descriptions. Available options
 %         are:
 %            'simple' : Formatted text file (default)
 %            'ematrix' : Format read by EMATRIX (D. Mainprice).
 %
-%     [C,...] = MS_load(fname,...,'symmetry', mode) 
+%     [C,...] = MS_load(fname,...,'symmetry', mode)
 %         Fill out elastic tensor based on symmetry, defined by mode. This can
 %         take the following values:
 %            'none' - nothing attempted, unspecified Cijs are zero (default)
-%            'auto' - assume symmetry based on number of Cijs specified 
+%            'auto' - assume symmetry based on number of Cijs specified
 %            'iso' - isotropic (nCij=2) ; C33 and C66 must be specified.
 %            'hex' - hexagonal (nCij=5) ; C11, C33, C44, C66 and C13 must be
 %                       specified, x3 is symmetry axis
@@ -30,18 +30,18 @@
 %            'cubic' - cubic (nCij=3) ; C33, C66 and C12 must be specified
 %
 %     [C,...] = MS_load(fname,...,'eunit',unit)
-%         Specify elasticity unit; this is used to convert to GPa (msat's 
+%         Specify elasticity unit; this is used to convert to GPa (msat's
 %         default operating unit)
 %            'GPa' - elastic constants are already in GPa (default)
 %            'Mbar' - elastic constants are in Mbar
 %            'Pa' - elastic constants are in Pascals
 %            'bar' - elastic constants are in bar
-%         Note: when using a density normalised tensor, specify the unit 
+%         Note: when using a density normalised tensor, specify the unit
 %         *before* normalisation (i.e., a unit of pressure).
 %
 %
 %     [C,...] = MS_load(fname,...,'dunit',unit)
-%         Specify density unit; this is used to convert to kg/m3 (msat's 
+%         Specify density unit; this is used to convert to kg/m3 (msat's
 %         default operating unit)
 %            'kgm3' - density is already in kg/m3 (default)
 %            'gcc' - density is in g/cc
@@ -50,14 +50,14 @@
 %         Elasticities are specified in density normalised form. This option
 %         requires a density to be specified, the elasticities are returned with
 %         the normalisation reversed (default format for msat). The density
-%         normalisation is assumed to have been performed using the density 
+%         normalisation is assumed to have been performed using the density
 %         specified in the file (so, obviously, one is required) without any
-%         different unit scalings. That is, the values of the elastic 
-%         constants are read from the file and multiplied by the value of the 
+%         different unit scalings. That is, the values of the elastic
+%         constants are read from the file and multiplied by the value of the
 %         density read from the file before any unit conversion is performed.
-%         It is *highly* advisable to check (for example using MS_phasevels) 
-%         that sensible numbers result. The default is to assume that the 
-%         input is not density normalised. 
+%         It is *highly* advisable to check (for example using MS_phasevels)
+%         that sensible numbers result. The default is to assume that the
+%         input is not density normalised.
 %
 %     [C,...] = MS_load(fname,...,'force')
 %         Disable post-load checking. You're on your own, buddy.
@@ -66,66 +66,66 @@
 %  -----------------------
 %
 %  * 'simple' (default)
-%        
+%
 %     In this mode MS_load expects an ascii file containing lines of the form:
 %
 %     I J C(I,J)
 %
-%     Elasticity tensor components are specified by their indices (i,j). Any 
-%     number other than 1-6 in the i or j column denotes that a density is 
-%     being given. 
+%     Elasticity tensor components are specified by their indices (i,j). Any
+%     number other than 1-6 in the i or j column denotes that a density is
+%     being given.
 %
 %     So, for olivine, the file might look like:
-%     
-%     
+%
+%
 %     1 1 320.5
 %     1 2 68.1
 %     1 3 71.6
 %     ...
 %     6 6 78.7
 %     0 0 3325
-%     
-%     Text following a '%' in any line is ignored (useful for header lines or 
+%
+%     Text following a '%' in any line is ignored (useful for header lines or
 %     comments)
 %
 %  * 'ematrix'
 %
-%    Elastic constants in the format read by EMATRIX (D. Mainprice). 
+%    Elastic constants in the format read by EMATRIX (D. Mainprice).
 %
 % See also: MS_LOAD_LIST, MS_ELASTICDB, MS_EXPAND
 
 % Copyright (c) 2011, James Wookey and Andrew Walker
 % All rights reserved.
-% 
-% Redistribution and use in source and binary forms, 
-% with or without modification, are permitted provided 
+%
+% Redistribution and use in source and binary forms,
+% with or without modification, are permitted provided
 % that the following conditions are met:
-% 
-%    * Redistributions of source code must retain the 
-%      above copyright notice, this list of conditions 
+%
+%    * Redistributions of source code must retain the
+%      above copyright notice, this list of conditions
 %      and the following disclaimer.
-%    * Redistributions in binary form must reproduce 
-%      the above copyright notice, this list of conditions 
-%      and the following disclaimer in the documentation 
+%    * Redistributions in binary form must reproduce
+%      the above copyright notice, this list of conditions
+%      and the following disclaimer in the documentation
 %      and/or other materials provided with the distribution.
-%    * Neither the name of the University of Bristol nor the names 
-%      of its contributors may be used to endorse or promote 
-%      products derived from this software without specific 
+%    * Neither the name of the University of Bristol nor the names
+%      of its contributors may be used to endorse or promote
+%      products derived from this software without specific
 %      prior written permission.
-% 
-% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS 
-% AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED 
-% WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-% WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A 
-% PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
-% THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY 
-% DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR 
-% CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, 
-% PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF 
-% USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER 
-% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN 
-% CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
-% OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS 
+%
+% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS
+% AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+% WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+% WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+% PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+% THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+% DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+% CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+% PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+% USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+% CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+% OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 % SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 %===============================================================================
@@ -133,7 +133,7 @@
 %===============================================================================
       eunit = 'default' ;
       dunit = 'default' ;
-      
+
       aij = 0 ;
       smode = 'none' ;
       force = 0 ;
@@ -166,12 +166,12 @@
             case 'symmetry'
                smode = varargin{iarg+1} ;
                iarg = iarg + 2 ;
-            otherwise 
-               error(['Unknown option: ' varargin{iarg}]) ;   
-         end   
-      end 
+            otherwise
+               error(['Unknown option: ' varargin{iarg}]) ;
+         end
+      end
 
-%      
+%
       switch lower(format)
       case 'simple'
          [ C, nec, rh ] = MS_load_simple( fname ) ;
@@ -181,7 +181,7 @@
                 ' no symmetry based expansion' ' was requested']) ;
          end
       case 'ematrix'
-%     ** forbid expansion from ematrix files. 
+%     ** forbid expansion from ematrix files.
          if ~strcmp(smode,'none'), error('MS:LOAD:ExpandForbidden',...
             'Symmetry expansion is not supported from this file format.') ;
          end
@@ -189,7 +189,7 @@
       otherwise
          error('MS:LOAD:BadFileFormat',...
             ['Specified file format "' format '" is not supported.']) ;
-      end   
+      end
 
 %  ** set default units if this hasn't already been done.
       switch lower(eunit)
@@ -198,7 +198,7 @@
       otherwise
       % do nothing
       end
-      
+
       switch lower(dunit)
       case 'default'
          dunit = 'kgm3' ;
@@ -243,7 +243,7 @@
       otherwise
          error('MS:LOAD:BadEunit','Unsupported elasticity unit.')
       end
-      
+
       switch lower(dunit)
       case 'kgm3'
       case 'gcc'
@@ -260,8 +260,8 @@
          catch ME
             error('MS:LOAD:CheckFailed', ...
                ['Final matrix check failed with error message: ' ME.message]) ;
-         end   
-      end   
+         end
+      end
 
 %  ** set the output arguments
       switch nargout
@@ -297,10 +297,10 @@
          a = load(fname) ;
       catch ME
          error(['File load failed with error: ' ME.message]) ;
-      end   
+      end
 
       [nline ncol] = size(a) ;
-      
+
       if ncol~=3, error('MS:LOAD_SIMPLE:BadFormat',...
          'File appears not to be in the specified format') ;, end
 
@@ -312,7 +312,7 @@
       jj = a(ind,2) ;
       ec = a(ind,3) ;
 
-%  ** count 
+%  ** count
       [nec ndum] = size(ec) ;
 
 %  ** get density
@@ -323,16 +323,16 @@
       elseif nline==nec
 %     ** no density is specified
          rh = NaN ;
-      else   
+      else
          error('MS:LOAD_SIMPLE:MultipleDensities',...
          'Multiple densities specified (only one permitted).')
       end
-      
+
       C = zeros(6,6) ;
       for i=1:nec
          C(ii(i),jj(i)) = ec(i) ;
       end
-      
+
    return
 %===============================================================================
 
@@ -342,7 +342,7 @@
    function [C, rh, eunit_out, dunit_out] = MS_load_ematrix(fname, eunit, dunit)
 %===============================================================================
 %  ** default units for ematrix files is Mbar & g/cc. Redefine defaults if user
-%     has not explicitly defined units in call. 
+%     has not explicitly defined units in call.
       switch lower(eunit)
       case 'default'
          eunit_out = 'Mbar' ;
@@ -357,7 +357,7 @@
          dunit_out = dunit ;
       end
 
-%  ** no density is specified in these files. 
+%  ** no density is specified in these files.
       rh = NaN ;
 
 %  ** read the file
@@ -372,7 +372,7 @@
 %  ** the good stuff
       TS = textscan(fid,'%f %f %f %f %f %f',6, 'CollectOutput', 1) ;
       C = TS{1} ;
-      
+
       fclose(fid) ;
 %===============================================================================
    return

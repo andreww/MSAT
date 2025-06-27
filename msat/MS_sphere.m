@@ -1,39 +1,39 @@
-% MS_SPHERE - Plot a spherical plot of phasevels/anisotropy from a set of 
+% MS_SPHERE - Plot a spherical plot of phasevels/anisotropy from a set of
 %              elastic constants.
 %
 % // Part of MSAT - The Matlab Seismic Anisotropy Toolkit //
 %
-% Given an elasticity matrix and density, produce spherical figures showing 
-%     the P- or S-wave anisotropy or the slowness surface. 
+% Given an elasticity matrix and density, produce spherical figures showing
+%     the P- or S-wave anisotropy or the slowness surface.
 %
 %  % MS_sphere(CC,rh,mode,...)
 %
-% Usage: 
-%     MS_sphere(CC,rh,mode)                    
+% Usage:
+%     MS_sphere(CC,rh,mode)
 %         Mode can be 'p'(-wave), 's'(-wave), 's1' (fast s-wave) or 's2'
 %         (slow s-wave) for velocity plots or 'slowP','slowS1' or 'slowS2'
 %         for slowness plots (slowness is the inverse of velocity).
 %
-%     MS_sphere(CC,rh,mode,...) 
+%     MS_sphere(CC,rh,mode,...)
 %          Further arguments are optional, can be combined in any order and
 %          change the behaviour of the function. Specific options are
 %          listed below.
 %
 %     MS_sphere(..., 'reverse')
-%          Unreverse the sense of the colour map. Default (no argument) is 
-%          for blue to be fast/high as is conventional for seismic velocity 
-%          colorscales. Setting this option results in red being fast/high.
+%          Unreverse the sense of the colour map. Default (no argument) is
+%          for blue to be fast/high as is conventional for seismic velocity
+%          colour scales. Setting this option results in red being fast/high.
 %
 %     MS_sphere(..., 'sdata',azi,inc,pol,magn)
-%          Overlay a S-wave (splitting) dataset onto the sphere at the points. 
-%          indicated by the azi, inc arrays. The data are in 2 vectors: pol 
-%          (SW orientation) and mag (% anisotropy). They are plotted as coloured 
-%          spots with vector ticks. 
+%          Overlay a S-wave (splitting) dataset onto the sphere at the points.
+%          indicated by the azi, inc arrays. The data are in 2 vectors: pol
+%          (SW orientation) and mag (% anisotropy). They are plotted as coloured
+%          spots with vector ticks.
 %
 %     MS_sphere(..., 'pdata',azi,inc,vel)
-%          Overlay a P-wave (velocity) dataset (in vel) onto the sphere at 
-%          the points. indicated by the azi, inc arrays. They are plotted as 
-%          coloured spots. 
+%          Overlay a P-wave (velocity) dataset (in vel) onto the sphere at
+%          the points. indicated by the azi, inc arrays. They are plotted as
+%          coloured spots.
 %
 %     MS_sphere(..., 'FSWTickLength', length)
 %          Set the length of the Fast shear wave direction markers, default
@@ -43,40 +43,40 @@
 %          Set the size of the Fast shear wave direction markers, default
 %          is 4.
 %
-%     MS_sphere(..., 'cmap', CM)                    
-%          Redefine the colormap. CM can either be a (nx3) matrix containing a 
-%          colormap, or a string describing a function to generate such a 
-%          matrix (such as the built-in MATLAB colormap functions). E.g.:
-%          MS_sphere(C,rh,mode,'cmap','cool(64)') - uses the MATLAB 
+%     MS_sphere(..., 'cmap', CM)
+%          Redefine the colourmap. CM can either be a (nx3) matrix containing a
+%          colourmap, or a string describing a function to generate such a
+%          matrix (such as the built-in MATLAB colourmap functions). E.g.:
+%          MS_sphere(C,rh,mode,'cmap','cool(64)') - uses the MATLAB
 %          function cool to generate a cyan-to-purple colourmap.
-%          The default is 'jet', reversed so blue is fast/high, as is 
-%          conventional for seismic velocity colorscales. 
+%          The default is 'jet', reversed so blue is fast/high, as is
+%          conventional for seismic velocity colour scales.
 %
 %     MS_sphere(..., 'velmesh', levels)
 %          Choose the number of points used to mesh the velocity contours
-%          expressed in terms of the number of times the mesh spacing is 
+%          expressed in terms of the number of times the mesh spacing is
 %          halved. Default is 3.
 %
 %     MS_sphere(..., 'polmesh', levels)
-%          Choose the number of points used to mesh the fast shear wave 
-%          markers. Expressed in terms of the number of times the mesh spacing is 
+%          Choose the number of points used to mesh the fast shear wave
+%          markers. Expressed in terms of the number of times the mesh spacing is
 %          halved. Default is 2.
 %
 %     MS_sphere(..., 'dirs', array)
-%          Directions of interest, this should be a vector of azi, 
+%          Directions of interest, this should be a vector of azi,
 %          inc pairs, e.g., [az1 in1 az2 in2 az3 in3 az4 in4].
 %
-%     MS_sphere(..., 'dlen', lenght)
+%     MS_sphere(..., 'dlen', length)
 %          Set length of doi vectors. Default is 1.5
 %
 %     MS_sphere(..., 'nolabels')
-%          Supress printing of the text labels.
+%          Suppress printing of the text labels.
 %
 %     MS_sphere(..., 'noaxes')
-%          Supress printing of the direction axes.
+%          Suppress printing of the direction axes.
 %
 %     MS_sphere(..., 'nocbar')
-%          Supress printing of the colour bar.
+%          Suppress printing of the colour bar.
 %
 %     MS_sphere(..., 'nofig')
 %          Suppress the figure command, so plot can be sub-plotted.
@@ -89,36 +89,36 @@
 % Portions of this function are:
 % Copyright (c) 1989 - 2002, Darren Weber, Jon Leech and Jim Buddenhagen.
 % All rights reserved.
-% 
-% Redistribution and use in source and binary forms, 
-% with or without modification, are permitted provided 
+%
+% Redistribution and use in source and binary forms,
+% with or without modification, are permitted provided
 % that the following conditions are met:
-% 
-%    * Redistributions of source code must retain the 
-%      above copyright notice, this list of conditions 
+%
+%    * Redistributions of source code must retain the
+%      above copyright notice, this list of conditions
 %      and the following disclaimer.
-%    * Redistributions in binary form must reproduce 
-%      the above copyright notice, this list of conditions 
-%      and the following disclaimer in the documentation 
+%    * Redistributions in binary form must reproduce
+%      the above copyright notice, this list of conditions
+%      and the following disclaimer in the documentation
 %      and/or other materials provided with the distribution.
-%    * Neither the name of the University of Bristol nor the names 
-%      of its contributors may be used to endorse or promote 
-%      products derived from this software without specific 
+%    * Neither the name of the University of Bristol nor the names
+%      of its contributors may be used to endorse or promote
+%      products derived from this software without specific
 %      prior written permission.
-% 
-% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS 
-% AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED 
-% WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-% WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A 
-% PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL 
-% THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY 
-% DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR 
-% CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, 
-% PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF 
-% USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER 
-% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN 
-% CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
-% OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS 
+%
+% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS
+% AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+% WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+% WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+% PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+% THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+% DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+% CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+% PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+% USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+% CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+% OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 % SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 % NB: redistributors must also comply with the GPL. See below.
@@ -142,14 +142,14 @@ velmesh = 3;
 polmesh = 2;
 cax = NaN ; % define to use
 minval = Inf ; % define to use
-maxval = Inf ; 
+maxval = Inf ;
 
 % Changing defaults for case of slowness surfaces before the optional arguments are processed
 if ischar(mode)
    if sum(strcmpi({'slowp','slows1','slows2'},mode))==1
 	   cmap=copper(64) ; % So we can tell the difference between V and slowness
    end
-end  
+end
 
 %  ** process the optional arguments
       iarg = 1 ;
@@ -175,7 +175,7 @@ end
                pd_azi = varargin{iarg+1} ;
                pd_inc = varargin{iarg+2} ;
                pd_vel = varargin{iarg+3} ;
-               iarg = iarg + 4 ;               
+               iarg = iarg + 4 ;
             case 'sdata'
                iplot_sdata = 1 ;
                sd_azi = varargin{iarg+1} ;
@@ -213,10 +213,10 @@ end
                minval = varargin{iarg + 1};
                maxval = varargin{iarg + 2};
                iarg = iarg + 3;
-            otherwise 
-               error(['Unknown option: ' varargin{iarg}]) ;   
-         end   
-      end 
+            otherwise
+               error(['Unknown option: ' varargin{iarg}]) ;
+         end
+      end
 
 % check the inputs: CC
 assert(MS_checkC(CC)==1, 'MS:SPHERE:badC', 'MS_checkC error MS_sphere') ;
@@ -238,7 +238,7 @@ if ischar(mode)
 else
    error('MS:SPHERE:badmode', ...
        'Mode must be ''S''(-wave) or ''P''(-wave) ')
-end      
+end
 
 % check input pars
 if mod(length(dirs),2)~=0
@@ -258,7 +258,7 @@ end
 %  ** Setup a seismic colourmap (i.e. red->green->blue)
 if icmapflip
    cmap = flipud(cmap) ;
-end   
+end
 
 % unpack the specified directions of interest
 daz=dirs(1:2:length(dirs)).*pi/180 ;
@@ -318,10 +318,10 @@ hold on
 if ~isnan(cax), caxis(cax), end
 
 % plot the shear-wave polarisation
-if sum(strcmpi({'s','s1','s2','slows1','slows2'},mode))==1 
+if sum(strcmpi({'s','s1','s2','slows1','slows2'},mode))==1
    [x, y, z, ~, az, inc] =  get_mesh(polmesh);
 
-%  find the closest points to each specified direction   
+%  find the closest points to each specified direction
    [xd,yd,zd] = sph2cart(-daz,din,ones(size(daz))) ;
 
    for idir=1:ndir
@@ -334,11 +334,11 @@ if sum(strcmpi({'s','s1','s2','slows1','slows2'},mode))==1
       az(ind) = daz(idir)*180/pi ;
       inc(ind) = din(idir)*180/pi ;
    end
-   
+
    [~,avs,vs1,vs2,vp, SF, SS] = MS_phasevels(CC,rh,inc,az) ;
    % calculate PM vectors
    nv = length(x) ;
-   if sum(strcmpi(mode,{'s','s1','slows1'}))==1 
+   if sum(strcmpi(mode,{'s','s1','slows1'}))==1
       for iv=1:nv
 		  if strcmpi(mode, 'slows1')
 			  slow = 1./vs1(iv);
@@ -346,10 +346,10 @@ if sum(strcmpi({'s','s1','s2','slows1','slows2'},mode))==1
 		      xslow = x(iv) .* nslow;
 		      yslow = y(iv) .* nslow;
 		      zslow = z(iv) .* nslow;
-			  XI=1.01.*[xslow yslow zslow] ;			  
+			  XI=1.01.*[xslow yslow zslow] ;
 		  else
 			  XI=1.01.*[x(iv) y(iv) z(iv)] ;
-		  end          
+		  end
           X1 = XI-FSWTickLength.*SF(iv,:);
           X2 = XI+FSWTickLength.*SF(iv,:);
           plot3(XI(1),XI(2),XI(3),'ko','MarkerSize',FSWMarkerSize,'MarkerFaceColor','k')
@@ -363,10 +363,10 @@ if sum(strcmpi({'s','s1','s2','slows1','slows2'},mode))==1
 		      xslow = x(iv) .* nslow;
 		      yslow = y(iv) .* nslow;
 		      zslow = z(iv) .* nslow;
-			  XI=1.01.*[xslow yslow zslow] ;			  
+			  XI=1.01.*[xslow yslow zslow] ;
 		  else
 			  XI=1.01.*[x(iv) y(iv) z(iv)] ;
-		  end 
+		  end
           X1 = XI-FSWTickLength.*SS(iv,:);
           X2 = XI+FSWTickLength.*SS(iv,:);
           plot3(XI(1),XI(2),XI(3),'wo','MarkerSize',FSWMarkerSize,'MarkerFaceColor','w')
@@ -394,8 +394,8 @@ for i=1:ndir
       text(xd*1.01,yd*1.01,zd*1.01,...
            sprintf('[%6.1f,%6.1f]', ...
            daz(i).*180./pi,din(i).*180./pi),'FontSize',12) ;
-   end        
-end   
+   end
+end
 
 % do the data overlay.
 
@@ -406,14 +406,14 @@ if iplot_pdata
    pd_azi = reshape(pd_azi,1,prod(size(pd_azi))) ;
    pd_inc = reshape(pd_inc,1,prod(size(pd_inc))) ;
    pd_vel = reshape(pd_vel,1,prod(size(pd_vel))) ;
-   
+
    if (length(pd_azi)~=length(pd_inc)) | ...
       (length(pd_azi)~=length(pd_vel))
       error('MS:SPHERE:pdata_mismatch', 'P-wave data arrays must be the same size.') ;
    end
-   
+
    npdata = length(pd_azi) ;
-   
+
 %  create a colour for each data point.
    [Cxmin Cxmax] = caxis ; % get the current colour axis
    Cx = linspace(Cxmin,Cxmax,length(colormap)) ;
@@ -422,9 +422,9 @@ if iplot_pdata
    pd_col = [ interp1(Cx,Cy(:,1),pd_vel)', ...
               interp1(Cx,Cy(:,2),pd_vel)', ...
               interp1(Cx,Cy(:,3),pd_vel)'] ;
-   
-%  add each data point  
-   for i=1:npdata 
+
+%  add each data point
+   for i=1:npdata
       [xd,yd,zd] = ...
          sph2cart(-pd_azi(i).*pi/180,pd_inc(i).*pi/180,1.02) ; % position of marker.
       h=plot3(xd,yd,zd,'ko','MarkerSize',12) ;
@@ -440,21 +440,21 @@ if iplot_sdata
    sd_inc = reshape(sd_inc,1,prod(size(sd_inc))) ;
    sd_pol = reshape(sd_pol,1,prod(size(sd_pol))) ;
    sd_mag = reshape(sd_mag,1,prod(size(sd_mag))) ;
-   
+
    if (length(sd_azi)~=length(sd_inc)) | ...
       (length(sd_azi)~=length(sd_pol)) | ...
-      (length(sd_azi)~=length(sd_mag)) 
+      (length(sd_azi)~=length(sd_mag))
       error('MS:SPHERE:sdata_mismatch', 'S-wave data arrays must be the same size.') ;
    end
-   
+
    nsdata = length(sd_azi) ;
-   
+
 %  create a colour for each data point.
    [Cxmin Cxmax] = caxis ; % get the current colour axis
    Cx = linspace(Cxmin,Cxmax,length(colormap)) ;
    Cy = colormap ;
 
-%  create an array of unrotated ticks.   
+%  create an array of unrotated ticks.
    sd_col = [ interp1(Cx,Cy(:,1),sd_mag)', ...
               interp1(Cx,Cy(:,2),sd_mag)', ...
               interp1(Cx,Cy(:,3),sd_mag)'] ;
@@ -465,24 +465,24 @@ if iplot_sdata
 
    sd_vec2 = [ zeros(nsdata,1), ...
               -2*FSWTickLength.*sind(sd_pol)' , ...
-              -2*FSWTickLength.*cosd(sd_pol)'] ;    
-      
-%  add each data point  
-   for i=1:nsdata 
+              -2*FSWTickLength.*cosd(sd_pol)'] ;
+
+%  add each data point
+   for i=1:nsdata
       [xd,yd,zd] = ...
          sph2cart(-sd_azi(i).*pi/180,sd_inc(i).*pi/180,1.01) ; % position of marker.
-      
+
       % add the orientation tick.
       sd_tick1 = V_rot_gam(V_rot_bet(sd_vec1(i,:),-sd_inc(i)),-sd_azi(i)) ;
       sd_tick2 = V_rot_gam(V_rot_bet(sd_vec2(i,:),-sd_inc(i)),-sd_azi(i)) ;
-      
+
       plot3([sd_tick1(1) sd_tick2(1)]+xd,...
             [sd_tick1(2) sd_tick2(2)]+yd,...
             [sd_tick1(3) sd_tick2(3)]+zd,'k-','LineWidth',3) ;
-      
+
       % add the coloured marker.
       h=plot3(xd,yd,zd,'ko','MarkerSize',12,'LineWidth',3) ;
-      set(h,'MarkerFaceColor',sd_col(i,:)) ; % recolour according to cmap.      
+      set(h,'MarkerFaceColor',sd_col(i,:)) ; % recolour according to cmap.
    end
 end
 
@@ -513,7 +513,7 @@ end
 return
 
 
-% Tooling to build the triangulation... 
+% Tooling to build the triangulation...
 
 function [x, y, z, tri, az, inc ] = get_mesh(level)
 
@@ -522,7 +522,7 @@ function [x, y, z, tri, az, inc ] = get_mesh(level)
     y = FV.vertices(:,2);
     z = FV.vertices(:,3);
     tri = FV.faces;
-    
+
 %   cartesian to spherical conversion.
     r = sqrt(x.^2 + y.^2 + z.^2);
     phi = atan2(y,x);
@@ -530,16 +530,16 @@ function [x, y, z, tri, az, inc ] = get_mesh(level)
 
     az = -phi*(180.0/pi);
     inc = -(theta*(180.0/pi)-90.0);
-    
+
 return
 
 
 function [FV] = sphere_tri(shape,maxlevel,r,winding)
 
 % sphere_tri - generate a triangle mesh approximating a sphere
-% 
+%
 % Usage: FV = sphere_tri(shape,Nrecurse,r,winding)
-% 
+%
 %   shape is a string, either of the following:
 %   'ico'   starts with icosahedron (most even, default)
 %   'oct'   starts with octahedron
@@ -549,33 +549,33 @@ function [FV] = sphere_tri(shape,maxlevel,r,winding)
 %
 %   r is the radius of the sphere (default 1)
 %
-%   winding is 0 for clockwise, 1 for counterclockwise (default 0).  The
+%   winding is 0 for clockwise, 1 for counter-clockwise (default 0).  The
 %   matlab patch command gives outward surface normals for clockwise
 %   order of vertices in the faces (viewed from outside the surface).
 %
-%   FV has fields FV.vertices and FV.faces.  The vertices 
-%   are listed in clockwise order in FV.faces, as viewed 
+%   FV has fields FV.vertices and FV.faces.  The vertices
+%   are listed in clockwise order in FV.faces, as viewed
 %   from the outside in a RHS coordinate system.
-% 
+%
 % The function uses recursive subdivision.  The first
 % approximation is an platonic solid, either an  icosahedron,
-% octahedron or a tetrahedron.  Each level of refinement 
-% subdivides each triangle face by a factor of 4 (see also 
-% mesh_refine).  At each refinement, the vertices are 
+% octahedron or a tetrahedron.  Each level of refinement
+% subdivides each triangle face by a factor of 4 (see also
+% mesh_refine).  At each refinement, the vertices are
 % projected to the sphere surface (see sphere_project).
-% 
+%
 % A recursion level of 3 or 4 is a good sphere surface, if
 % gouraud shading is used for rendering.
-% 
+%
 % The returned struct can be used in the patch command, eg:
-% 
+%
 % % create and plot, vertices: [2562x3] and faces: [5120x3]
 % FV = sphere_tri('ico',4,1);
 % lighting phong; shading interp; figure;
 % patch('vertices',FV.vertices,'faces',FV.faces,...
 %       'facecolor',[1 0 0],'edgecolor',[.2 .2 .6]);
 % axis off; camlight infinite; camproj('perspective');
-% 
+%
 % See also: mesh_refine, sphere_project
 %
 
@@ -597,7 +597,7 @@ function [FV] = sphere_tri(shape,maxlevel,r,winding)
 if ~exist('shape','var') || isempty(shape),
     shape = 'ico';
 end
-% - AMW - fprintf('...creating sphere tesselation based on %s\n',shape);
+% - AMW - fprintf('...creating sphere tessellation based on %s\n',shape);
 
 % default maximum subdivision level
 if ~exist('maxlevel','var') || isempty(maxlevel) || maxlevel < 0,
@@ -620,26 +620,26 @@ shape = lower(shape);
 
 switch shape,
 case 'tetra',
-    
+
     % Vertices of a tetrahedron
     sqrt_3 = 0.5773502692;
-    
+
     tetra.v = [  sqrt_3,  sqrt_3,  sqrt_3 ;   % +X, +Y, +Z  - PPP
                 -sqrt_3, -sqrt_3,  sqrt_3 ;   % -X, -Y, +Z  - MMP
                 -sqrt_3,  sqrt_3, -sqrt_3 ;   % -X, +Y, -Z  - MPM
                  sqrt_3, -sqrt_3, -sqrt_3 ];  % +X, -Y, -Z  - PMM
-	
+
     % Structure describing a tetrahedron
     tetra.f = [ 1, 2, 3;
                 1, 4, 2;
                 3, 2, 4;
                 4, 1, 3 ];
-    
+
     FV.vertices = tetra.v;
     FV.faces    = tetra.f;
-    
+
 case 'oct',
-    
+
     % Six equidistant points lying on the unit sphere
     oct.v = [  1,  0,  0 ;  %  X
               -1,  0,  0 ; 	% -X
@@ -647,7 +647,7 @@ case 'oct',
                0, -1,  0 ; 	% -Y
                0,  0,  1 ; 	%  Z
                0,  0, -1 ];	% -Z
-	
+
     % Join vertices to create a unit octahedron
     oct.f = [ 1 5 3 ;    %  X  Z  Y  -  First the top half
               3 5 2 ;    %  Y  Z -X
@@ -657,16 +657,16 @@ case 'oct',
               3 2 6 ;    %  Y  Z -Z
               2 4 6 ;    % -X  Z -Z
               4 1 6 ];   % -Y  Z -Z
-    
+
     FV.vertices = oct.v;
     FV.faces    = oct.f;
-    
+
 case 'ico',
-    
+
     % Twelve vertices of icosahedron on unit sphere
     tau = 0.8506508084; % t=(1+sqrt(5))/2, tau=t/sqrt(1+t^2)
     one = 0.5257311121; % one=1/sqrt(1+t^2) , unit sphere
-    
+
     ico.v( 1,:) = [  tau,  one,    0 ]; % ZA
     ico.v( 2,:) = [ -tau,  one,    0 ]; % ZB
     ico.v( 3,:) = [ -tau, -one,    0 ]; % ZC
@@ -679,7 +679,7 @@ case 'ico',
     ico.v(10,:) = [   0 , -tau,  one ]; % XB
     ico.v(11,:) = [   0 , -tau, -one ]; % XC
     ico.v(12,:) = [   0 ,  tau, -one ]; % XD
-    
+
     % Structure for unit icosahedron
     ico.f = [  5,  8,  9 ;
                5, 10,  8 ;
@@ -701,7 +701,7 @@ case 'ico',
                7, 12,  2 ;
                8, 10,  3 ;
                7,  3, 11 ];
-	
+
     FV.vertices = ico.v;
     FV.faces    = ico.f;
 end
@@ -710,18 +710,18 @@ end
 % -----------------
 % refine the starting shapes with subdivisions
 if maxlevel,
-    
+
     % Subdivide each starting triangle (maxlevel) times
     for level = 1:maxlevel,
-        
+
         % Subdivide each triangle and normalize the new points thus
         % generated to lie on the surface of a sphere radius r.
         FV = mesh_refine_tri4(FV);
         FV.vertices = sphere_project(FV.vertices,r);
-        
+
         % An alternative might be to define a min distance
         % between vertices and recurse or use fminsearch
-        
+
     end
 end
 
@@ -743,8 +743,8 @@ function [ FV ] = mesh_refine_tri4(FV)
 % FV.vertices   - mesh vertices (Nx3 matrix)
 % FV.faces      - faces with indices into 3 rows
 %                 of FV.vertices (Mx3 matrix)
-% 
-% For each face, 3 new vertices are created at the 
+%
+% For each face, 3 new vertices are created at the
 % triangle edge midpoints.  Each face is divided into 4
 % faces and returned in FV.
 %
@@ -756,20 +756,20 @@ function [ FV ] = mesh_refine_tri4(FV)
 %   /  \  /  \      [a,B,b]
 %  /____\/____\     [c,b,C]
 % A	     c	   C    [a,b,c]
-% 
+%
 % It is assumed that the vertices are listed in clockwise order in
 % FV.faces (A,B,C above), as viewed from the outside in a RHS coordinate
 % system.
-% 
+%
 % See also: mesh_refine, sphere_tri, sphere_project
-% 
+%
 
 
 % ---this method is not implemented, but the idea here remains...
-% This can be done until some minimal distance (D) of the mean 
+% This can be done until some minimal distance (D) of the mean
 % distance between vertices of all triangles is achieved.  If
 % no D argument is given, the function refines the mesh once.
-% Alternatively, it could be done until some minimum mean 
+% Alternatively, it could be done until some minimum mean
 % area of faces is achieved.  As is, it just refines once.
 
 
@@ -784,10 +784,10 @@ function [ FV ] = mesh_refine_tri4(FV)
 % - AMW - fprintf('...refining mesh (tri4)...')
 
 % NOTE
-% The centroid is located one third of the way from each vertex to 
-% the midpoint of the opposite side. Each median divides the triangle 
-% into two equal areas; all the medians together divide it into six 
-% equal parts, and the lines from the median point to the vertices 
+% The centroid is located one third of the way from each vertex to
+% the midpoint of the opposite side. Each median divides the triangle
+% into two equal areas; all the medians together divide it into six
+% equal parts, and the lines from the median point to the vertices
 % divide the whole into three equivalent triangles.
 
 % Each input triangle with vertices labelled [A,B,C] as shown
@@ -815,39 +815,39 @@ V2 = zeros(Nface*3,3);
 F2 = zeros(Nface*4,3);
 
 for f = 1:Nface,
-    
+
     % Get the triangle vertex indices
     NA = FV.faces(f,1);
     NB = FV.faces(f,2);
     NC = FV.faces(f,3);
-    
+
     % Get the triangle vertex coordinates
     A = FV.vertices(NA,:);
     B = FV.vertices(NB,:);
     C = FV.vertices(NC,:);
-    
+
     % Now find the midpoints between vertices
     a = (A + B) ./ 2;
     b = (B + C) ./ 2;
     c = (C + A) ./ 2;
-    
+
     % Find the length of each median
     %A2blen = sqrt ( sum( (A - b).^2, 2 ) );
     %B2clen = sqrt ( sum( (B - c).^2, 2 ) );
     %C2alen = sqrt ( sum( (C - a).^2, 2 ) );
-    
+
     % Store the midpoint vertices, while
     % checking if midpoint vertex already exists
     [FV, Na] = mesh_find_vertex(FV,a);
     [FV, Nb] = mesh_find_vertex(FV,b);
     [FV, Nc] = mesh_find_vertex(FV,c);
-    
+
     % Create new faces with orig vertices plus midpoints
     F2(f*4-3,:) = [ NA, Na, Nc ];
     F2(f*4-2,:) = [ Na, NB, Nb ];
     F2(f*4-1,:) = [ Nc, Nb, NC ];
     F2(f*4-0,:) = [ Na, Nb, Nc ];
-    
+
 end
 
 % Replace the faces matrix
@@ -864,7 +864,7 @@ g = gam * pi/180. ;
 
 RR = [ cos(g) sin(g) 0 ; -sin(g) cos(g) 0 ; 0 0 1 ] ;
 VR = V * RR ;
- 
+
 return
 
 function [VR] = V_rot_bet(V,bet)
@@ -875,7 +875,7 @@ b = bet * pi/180. ;
 RR = [ cos(b) 0 -sin(b) ; 0 1 0 ; sin(b) 0 cos(b) ] ;
 
 VR = V * RR ;
- 
+
 return
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -904,9 +904,9 @@ return
 function V = sphere_project(v,r,c)
 
 % sphere_project - project point X,Y,Z to the surface of sphere radius r
-% 
+%
 % V = sphere_project(v,r,c)
-% 
+%
 % Cartesian inputs:
 % v is the vertex matrix, Nx3 (XYZ)
 % r is the sphere radius, 1x1 (default 1)
@@ -914,9 +914,9 @@ function V = sphere_project(v,r,c)
 %
 % XYZ are converted to spherical coordinates and their radius is
 % adjusted according to r, from c toward XYZ (defined with theta,phi)
-% 
+%
 % V is returned as Cartesian 3D coordinates
-% 
+%
 
 % $Revision: 1.8 $ $Date: 2004/03/29 21:15:36 $
 

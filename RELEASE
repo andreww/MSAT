@@ -1,8 +1,8 @@
 To make a release:
 
-(1) Check that all docuemntation is up-to-date
-    and committed. (Run "make install" in 
-    doc_src, then git commit any changed 
+(1) Check that all documentation is up-to-date
+    and committed. (Run "make install" in
+    doc_src, then git commit any changed
     files).
 
 (2) In Matlab, check all tests run without error.
